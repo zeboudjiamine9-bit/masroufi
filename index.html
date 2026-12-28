@@ -73,6 +73,9 @@ body.flat #nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(
 #wf{max-width:26rem;margin:auto;display:flex;flex-direction:column;gap:.8rem}
 #wf label{display:flex;flex-direction:column;gap:.3rem}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#3b3fb6">
 </head>
 <body>
 <main>
@@ -425,5 +428,6 @@ function send(f){if(f.reportValidity())f.dispatchEvent(new Event('submit',{cance
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b&&b.form&&b.type==='submit'){ev.preventDefault();send(b.form)}});
 document.addEventListener('keydown',ev=>{const t=ev.target;if(ev.key==='Enter'&&t.tagName==='INPUT'&&t.form){ev.preventDefault();send(t.form)}});
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body>
 </html>
